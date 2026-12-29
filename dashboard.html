@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AutoMarket</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <header>
+        <h1 class="logo">⚡ Auto<span class="accent">Market</span></h1>
+        <nav>
+            <a href="/" class="nav-link">Home</a>
+            <a href="showroom.html" class="nav-link">Showroom</a>
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="chat.html" class="nav-link">Chat</a>
+            <a href="login.html" class="nav-link nav-btn">Login</a>
+        </nav>
+    </header>
+
+    <section style="padding: 40px 5%; min-height: 75vh;">
+        <h2 class="section-title">Command <span class="gradient-text">Center</span></h2>
+
+        <div class="stats" style="display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;">
+            <div class="card" style="align-items: center; text-align: center; width: 220px;">
+                <h3 id="stat-listings" class="gradient-text" style="font-size: 2.8rem; margin: 0;">20</h3>
+                <p style="margin-bottom: 0;">Active Listings</p>
+            </div>
+            <div class="card" style="align-items: center; text-align: center; width: 220px;">
+                <h3 id="stat-avghp" class="gradient-text" style="font-size: 2.8rem; margin: 0;">780 HP</h3>
+                <p style="margin-bottom: 0;">Avg Horsepower</p>
+            </div>
+            <div class="card" style="align-items: center; text-align: center; width: 220px;">
+                <h3 id="stat-volume" class="gradient-text" style="font-size: 2.8rem; margin: 0;">₹112 Cr</h3>
+                <p style="margin-bottom: 0;">Inventory Volume</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 35px;">
+            <button onclick="window.location.href='sell.html'" class="main-btn" style="margin: 10px;">+ List New Car</button>
+            <button onclick="toggleAnalytics()" class="main-btn" style="margin: 10px; border-color: #7000ff; box-shadow: 0 0 15px rgba(112, 0, 255, 0.2);">View Analytics</button>
+        </div>
+
+        <div id="analytics-panel" style="max-width: 900px; margin: 0 auto; background: rgba(10,14,23,0.8); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px; overflow-x: auto;">
+            <h3 style="margin-bottom: 15px; color: var(--primary);">Top Inventory Snapshot</h3>
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
+                <thead>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.12); color: var(--text-muted);">
+                        <th style="padding: 10px 12px;">Vehicle</th>
+                        <th style="padding: 10px 12px;">Brand</th>
+                        <th style="padding: 10px 12px;">Power</th>
+                        <th style="padding: 10px 12px;">Top Speed</th>
+                        <th style="padding: 10px 12px;">Price</th>
+                    </tr>
+                </thead>
+                <tbody id="analytics-table-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p>© AutoMarket 2026 | The Future of Driving</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/particles-init.js"></script>
+</body>
+
+</html>

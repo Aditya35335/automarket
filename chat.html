@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant | AutoMarket</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 100px 20px 50px;
+            min-height: 100vh;
+        }
+        
+        .chat-box {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 70vh;
+            box-shadow: 0 15px 40px rgba(0, 247, 255, 0.1);
+        }
+        
+        .chat-history {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .msg {
+            max-width: 80%;
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .msg.bot {
+            background: rgba(0, 247, 255, 0.1);
+            border-left: 3px solid var(--primary);
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+        
+        .msg.user {
+            background: rgba(112, 0, 255, 0.2);
+            border-right: 3px solid var(--secondary);
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+        
+        .chat-input-area {
+            display: flex;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+        }
+        
+        .send-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 0 25px;
+            margin-left: 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js" style="position: fixed; width: 100vw; height: 100vh; top: 0; z-index: -2;"></div>
+
+    <header style="position: fixed; width: 100%; top: 0; z-index: 100;">
+        <h1 class="logo">⚡ Auto<span class="accent">Market</span></h1>
+        <nav>
+            <a href="/" class="nav-link">Home</a>
+            <a href="showroom.html" class="nav-link">Showroom</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="chat.html" class="nav-link active">Chat</a>
+            <a href="login.html" class="nav-link nav-btn" id="loginBtn">Login</a>
+        </nav>
+    </header>
+
+    <section class="chat-container">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center;">
+            <h2 class="gradient-text" style="font-size: 2.5rem; margin: 0;">Showroom Assistant</h2>
+            <button type="button" onclick="setOpenAIKey()" style="padding: 8px 14px; border-radius: 20px; border: 1px solid rgba(0,247,255,0.4); background: rgba(0,247,255,0.08); color: var(--primary); cursor: pointer; font-size: 0.8rem;">🔑 Set OpenAI Key (Optional)</button>
+        </div>
+        <div class="chat-box">
+            <div id="chatHistory" class="chat-history">
+                <div class="msg bot">Welcome to AutoMarket! I'm your AI concierge. Ask me about our live inventory, fastest cars, horsepower, electric models, or budget recommendations!</div>
+            </div>
+            <form class="chat-input-area" onsubmit="sendMessage(event)">
+                <input id="chatInput" type="text" class="chat-input" placeholder="e.g., What is the fastest car you have?" required>
+                <button type="submit" class="send-btn">Send 🚀</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="js/auth.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/particles-init.js"></script>
+    <script>
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function localConciergeReply(query, inventory) {
+            const q = query.toLowerCase();
+            if (!inventory.length) return "No vehicles are currently listed in the showroom.";
+
+            const fmt = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n || 0);
+            let picks = [];
+            let heading = "";
+
+            if (q.includes("fast") || q.includes("speed") || q.includes("top")) {
+                picks = [...inventory].sort((a, b) => (b.speed || 0) - (a.speed || 0)).slice(0, 3);
+                heading = "Here are the fastest exotics in our live showroom:";
+            } else if (q.includes("power") || q.includes("hp") || q.includes("strong")) {
+                picks = [...inventory].sort((a, b) => (b.hp || 0) - (a.hp || 0)).slice(0, 3);
+                heading = "Here are the highest-horsepower vehicles available:";
+            } else if (q.includes("cheap") || q.includes("budget") || q.includes("lowest") || q.includes("afford")) {
+                picks = [...inventory].sort((a, b) => (a.price || 0) - (b.price || 0)).slice(0, 3);
+                heading = "Here are our best-value listings:";
+            } else if (q.includes("electric") || q.includes("ev") || q.includes("battery")) {
+                picks = inventory.filter(c => (c.engine || "").toLowerCase().includes("electric")).slice(0, 3);
+                heading = "Here are our all-electric performance models:";
+            } else {
+                const brandMatches = inventory.filter(c => q.includes((c.brand || "").toLowerCase()) || q.includes((c.name || "").toLowerCase()));
+                picks = (brandMatches.length ? brandMatches : inventory).slice(0, 3);
+                heading = brandMatches.length ? "Matching vehicles in live inventory:" : "Featured recommendations from our live inventory:";
+            }
+
+            const lines = picks.map(c => `• <strong>${escapeHtml(c.name)}</strong> (${c.hp} HP, ${c.speed} MPH) — ${fmt(c.price)}`).join("<br>");
+            return `${heading}<br><br>${lines}<br><br><a href="showroom.html" style="color:#00f7ff; text-decoration:underline; font-weight:bold;">View in Showroom &rarr;</a>`;
+        }
+
+        async function sendMessage(event) {
+            event.preventDefault();
+            const inputField = document.getElementById('chatInput');
+            const chatHistory = document.getElementById('chatHistory');
+            const userText = inputField.value.trim();
+            if (!userText) return;
+
+            chatHistory.innerHTML += `<div class="msg user">${escapeHtml(userText)}</div>`;
+            inputField.value = '';
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+
+            const currentCars = JSON.parse(localStorage.getItem('autoMarketCars')) || [];
+            const apiKey = window.getOpenAIKey();
+
+            if (!apiKey) {
+                const reply = localConciergeReply(userText, currentCars);
+                chatHistory.innerHTML += `<div class="msg bot">${reply}</div>`;
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+                return;
+            }
+
+            const loadingId = 'loading-' + Date.now();
+            chatHistory.innerHTML += `<div id="${loadingId}" class="msg bot" style="opacity: 0.5;">Analyzing database... ⚡</div>`;
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+
+            const inventorySummary = currentCars.map(c => ({
+                name: c.name, brand: c.brand, price: c.price, hp: c.hp, speed: c.speed
+            }));
+
+            const systemPrompt = `You are the AutoMarket Showroom Concierge. Here is the LIVE inventory: ${JSON.stringify(inventorySummary)}. Recommend cars from this list. If you mention a car, add this HTML at the end of your response: <br><br><a href="showroom.html" style="color:#00f7ff; text-decoration:underline; font-weight:bold;">View in Showroom -></a>`;
+
+            try {
+                const response = await fetch("https://api.openai.com/v1/chat/completions", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+                    body: JSON.stringify({
+                        model: "gpt-4o-mini",
+                        messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userText }]
+                    })
+                });
+                if (!response.ok) throw new Error("API Error");
+                const data = await response.json();
+                document.getElementById(loadingId)?.remove();
+                chatHistory.innerHTML += `<div class="msg bot">${data.choices[0].message.content}</div>`;
+            } catch (error) {
+                document.getElementById(loadingId)?.remove();
+                const fallback = localConciergeReply(userText, currentCars);
+                chatHistory.innerHTML += `<div class="msg bot">${fallback}</div>`;
+            }
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+    </script>
+</body>
+
+</html>

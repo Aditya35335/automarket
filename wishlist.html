@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | AutoMarket</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <header style="position: sticky; top: 0; z-index: 100;">
+        <h1 class="logo">⚡ Auto<span class="accent">Market</span></h1>
+        <nav>
+            <a href="/" class="nav-link">Home</a>
+            <a href="showroom.html" class="nav-link">Showroom</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="chat.html" class="nav-link">Chat</a>
+            <a href="login.html" class="nav-link nav-btn">Login</a>
+        </nav>
+    </header>
+
+    <section style="padding: 50px 5%; min-height: 80vh;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 style="font-size: 3rem;">❤️ Saved <span class="gradient-text">Exotics</span></h1>
+            <p style="color: var(--text-muted);">Vehicles you are keeping your eye on.</p>
+        </div>
+
+        <div id="wishlist" class="cards" style="justify-content: center;">
+            <p style="color: var(--text-muted); text-align: center; width: 100%; padding: 50px;">Your wishlist is currently empty. Head to the showroom to find your dream car!</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© AutoMarket 2026 | The Future of Driving</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/particles-init.js"></script>
+</body>
+
+</html>

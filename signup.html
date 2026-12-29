@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup | AutoMarket</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 6s ease-in-out infinite alternate;
+        }
+        
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 247, 255, 0.3);
+            top: 10%;
+            right: 20%;
+        }
+        
+        .orb-2 {
+            width: 250px;
+            height: 250px;
+            background: rgba(112, 0, 255, 0.3);
+            bottom: 10%;
+            left: 20%;
+            animation-delay: -3s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px) scale(1);
+            }
+            100% {
+                transform: translateY(-40px) scale(1.1);
+            }
+        }
+        
+        .auth {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-box {
+            background: rgba(10, 14, 23, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(112, 0, 255, 0.3);
+            border-right: 1px solid rgba(112, 0, 255, 0.3);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            z-index: 10;
+        }
+        
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .auth-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
+        
+        .auth-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 15px rgba(112, 0, 255, 0.2);
+        }
+        
+        select.auth-input option {
+            background: #0a0e17;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body class="auth">
+    <div id="particles-js" style="position: absolute; width: 100%; height: 100%; z-index: -2;"></div>
+
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <header style="position: fixed; width: 100%; top: 0; z-index: 100;">
+        <h1 class="logo">⚡ Auto<span class="accent">Market</span></h1>
+        <nav><a href="/" class="nav-link">Home</a></nav>
+    </header>
+
+    <div class="auth-box">
+        <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 25px;">Join Now</h2>
+        <form onsubmit="signup(event)">
+            <input id="email" type="email" class="auth-input" placeholder="Email Address" required>
+            <input id="password" type="password" class="auth-input" placeholder="Password" required>
+            <select id="role" class="auth-input" required>
+                <option value="" disabled selected>Select your role...</option>
+                <option value="Buyer">I want to Buy</option>
+                <option value="Seller">I want to Sell</option>
+            </select>
+            <button type="submit" class="main-btn" style="width: 100%; margin-bottom: 20px; border-color: var(--secondary);">Create Profile</button>
+        </form>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Already registered? <a href="login.html" style="color: var(--secondary); text-decoration: none; font-weight: bold;">Log in</a></p>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/particles-init.js"></script>
+</body>
+
+</html>

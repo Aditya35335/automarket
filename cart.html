@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | AutoMarket</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        .cart-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 0 5%;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .cart-items {
+            flex: 2;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .checkout-panel {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--primary);
+            border-radius: 15px;
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 10px 30px rgba(0, 247, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <header style="position: sticky; top: 0; z-index: 100;">
+        <h1 class="logo">⚡ Auto<span class="accent">Market</span></h1>
+        <nav>
+            <a href="/" class="nav-link">Home</a>
+            <a href="showroom.html" class="nav-link">Showroom</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="chat.html" class="nav-link">Chat</a>
+            <a href="login.html" class="nav-link nav-btn">Login</a>
+        </nav>
+    </header>
+
+    <section style="padding: 50px 0; min-height: 80vh;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 style="font-size: 3rem;">🛒 Secure <span class="gradient-text">Checkout</span></h1>
+            <p style="color: var(--text-muted);">Finalize your garage acquisitions.</p>
+        </div>
+
+        <div class="cart-layout">
+            <div id="cart" class="cart-items">
+                <p style="color: var(--text-muted); text-align: center; padding: 50px; border: 1px dashed rgba(255,255,255,0.2); border-radius: 15px;">Your garage cart is currently empty.</p>
+            </div>
+
+            <div class="checkout-panel">
+                <h3 style="font-size: 1.5rem; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">Order Summary</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--text-muted);">
+                    <span>Subtotal</span> <span id="cart-subtotal">₹0</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--text-muted);">
+                    <span>Processing Fee (0.5%)</span> <span id="cart-fee">₹0</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 1.2rem; font-weight: bold;">
+                    <span>Total</span> <span id="cart-total" class="gradient-text">₹0</span>
+                </div>
+                <button onclick="checkoutCart()" class="main-btn" style="width: 100%; margin-top: 30px;">Proceed to Payment</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© AutoMarket 2026 | The Future of Driving</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/particles-init.js"></script>
+</body>
+
+</html>
